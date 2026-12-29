@@ -1,0 +1,61 @@
+name: Build Windows Installer (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - "installer_gui.py"
+      - "Setup_RapKaraokeNY.spec"
+      - ".github/workflows/build_windows_installer.yml"
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller pillow
+
+      - name: Pack payload.zip
+        shell: python
+        run: |
+          import pathlib, zipfile
+          base = pathlib.Path(".")
+          files = [
+              "beat_engine.py", "haute42_driver.py", "mapperatorinator_runner.py",
+              "midi_mapper.py", "newyear_stage.py", "rap_karaoke.py",
+              "rap_karaoke_app.py", "rza_sounds.py", "street_brawler.py",
+              "tekken_arena.py", "vocal_scorer.py", "requirements.txt",
+              "install.py", "install.sh", "install_windows.bat",
+              "install_mapper_windows.bat", "run_windows.bat", "run_windows_fast.bat",
+              "run_newyear.sh", "README_FRIENDS.md", "Roboto-Bold.ttf",
+              "rap-karaoke-ny.png", "rap-karaoke-ny.svg", "generate_osu_colab.ipynb",
+          ]
+          with zipfile.ZipFile("payload.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+              for fn in files:
+                  p = base / fn
+                  if p.exists():
+                      zf.write(p, f"rap_karaoke_ny/{fn}")
+              for sub in ("assets", "rza_samples", "bundled_osu", "bundled_models"):
+                  sd = base / sub
+                  if sd.exists():
+                      for p in sd.rglob("*"):
+                          if p.is_file() and "__pycache__" not in p.parts:
+                              zf.write(p, f"rap_karaoke_ny/{p.as_posix()}")
+          print("payload.zip size MB:", round(pathlib.Path("payload.zip").stat().st_size / (1024*1024), 2))
+
+      - name: Build Setup_RapKaraokeNY.exe
+        run: pyinstaller --noconfirm --clean Setup_RapKaraokeNY.spec
+
+      - name: Upload Setup_RapKaraokeNY.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Setup_RapKaraokeNY-windows
+          path: dist/Setup_RapKaraokeNY.exe
+          retention-days: 30

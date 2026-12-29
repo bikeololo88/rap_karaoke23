@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#0b1330"/>
+      <stop offset="55%" stop-color="#17143a"/>
+      <stop offset="100%" stop-color="#1e0f2b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe875"/>
+      <stop offset="50%" stop-color="#ffd93d"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff3b6b"/>
+      <stop offset="60%" stop-color="#d91645"/>
+      <stop offset="100%" stop-color="#8f0d2f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#2df08a" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#3be8ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0b1330" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle background -->
+  <rect x="10" y="10" width="236" height="236" rx="52" fill="url(#bg)" stroke="url(#gold)" stroke-width="5"/>
+  <rect x="14" y="14" width="228" height="228" rx="48" fill="url(#glow)"/>
+
+  <!-- Snowflakes -->
+  <g fill="#e6f2ff" opacity="0.85">
+    <circle cx="46" cy="48" r="3.5"/>
+    <circle cx="204" cy="42" r="4"/>
+    <circle cx="214" cy="96" r="2.8"/>
+    <circle cx="38" cy="108" r="2.5"/>
+    <circle cx="80" cy="34" r="2.5"/>
+    <circle cx="172" cy="64" r="3"/>
+    <circle cx="222" cy="148" r="2.5"/>
+    <circle cx="34" cy="154" r="3"/>
+  </g>
+
+  <!-- Christmas Garland Top Arc -->
+  <path d="M 32 28 Q 128 48 224 28" fill="none" stroke="#2d5a45" stroke-width="3"/>
+  <circle cx="58" cy="34" r="5.5" fill="#ff477e"/>
+  <circle cx="92" cy="38" r="5.5" fill="#2df08a"/>
+  <circle cx="128" cy="39" r="5.5" fill="#ffd93d"/>
+  <circle cx="164" cy="38" r="5.5" fill="#3be8ff"/>
+  <circle cx="198" cy="34" r="5.5" fill="#ff477e"/>
+
+  <!-- Golden Rap Microphone -->
+  <g transform="translate(128, 77) scale(0.86)">
+    <!-- Sound waves -->
+    <path d="M -38 -18 A 42 42 0 0 0 -38 18" fill="none" stroke="#3be8ff" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M -49 -26 A 54 54 0 0 0 -49 26" fill="none" stroke="#3be8ff" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 38 -18 A 42 42 0 0 1 38 18" fill="none" stroke="#2df08a" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 49 -26 A 54 54 0 0 1 49 26" fill="none" stroke="#2df08a" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Mic head -->
+    <rect x="-18" y="-32" width="36" height="50" rx="18" fill="url(#gold)" stroke="#fff7d6" stroke-width="2"/>
+    <line x1="-15" y1="-15" x2="15" y2="-15" stroke="#8a5a00" stroke-width="2.5"/>
+    <line x1="-16" y1="-5" x2="16" y2="-5" stroke="#8a5a00" stroke-width="2.5"/>
+    <line x1="-15" y1="5" x2="15" y2="5" stroke="#8a5a00" stroke-width="2.5"/>
+    <!-- Mic stand arc -->
+    <path d="M -25 2 A 25 25 0 0 0 25 2" fill="none" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="0" y1="27" x2="0" y2="42" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Underglow -->
+  <ellipse cx="128" cy="189" rx="82" ry="10" fill="#2df08a" opacity="0.45"/>
+
+  <!-- GTA Lowrider Car with Santa Hat -->
+  <g transform="translate(128, 169)">
+    <!-- Body -->
+    <path d="M -78 12 L -75 -6 L -42 -10 L -24 -28 L 26 -28 L 46 -10 L 78 -5 L 80 12 Z"
+          fill="url(#car)" stroke="#ffd93d" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Windows -->
+    <polygon points="-34,-10 -22,-24 -2,-24 -2,-10" fill="#254275"/>
+    <polygon points="3,-10 3,-24 23,-24 38,-10" fill="#254275"/>
+    <!-- Headlight -->
+    <circle cx="76" cy="1" r="4.5" fill="#fff5ba"/>
+    <!-- Santa Hat on roof -->
+    <polygon points="-14,-29 6,-50 20,-29" fill="#ef233c"/>
+    <rect x="-17" y="-33" width="40" height="7" rx="3.5" fill="#f8fafc"/>
+    <circle cx="7" cy="-51" r="5" fill="#f8fafc"/>
+    <!-- Wheels -->
+    <circle cx="-46" cy="14" r="15" fill="#141824" stroke="#334155" stroke-width="2"/>
+    <circle cx="-46" cy="14" r="8" fill="#e2e8f0" stroke="#ffd93d" stroke-width="2.5"/>
+    <circle cx="46" cy="14" r="15" fill="#141824" stroke="#334155" stroke-width="2"/>
+    <circle cx="46" cy="14" r="8" fill="#e2e8f0" stroke="#ffd93d" stroke-width="2.5"/>
+  </g>
+
+  <!-- 4 Haute42 / GTA Rhythm Buttons at bottom -->
+  <g transform="translate(0, 214)">
+    <circle cx="62" cy="0" r="13" fill="#3be8ff" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="56,0 66,-6 66,6" fill="#0b1330"/>
+
+    <circle cx="106" cy="0" r="13" fill="#ff477e" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="106,6 100,-4 112,-4" fill="#0b1330"/>
+
+    <circle cx="150" cy="0" r="13" fill="#2df08a" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="150,-6 144,4 156,4" fill="#0b1330"/>
+
+    <circle cx="194" cy="0" r="13" fill="#ffd93d" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="200,0 190,-6 190,6" fill="#0b1330"/>
+  </g>
+</svg>

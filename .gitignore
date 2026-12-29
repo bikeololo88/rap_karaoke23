@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.venv_mapper/
+vendor/
+build/
+dist/
+payload.zip
+firmware_stock/
+captures/
+towers.json
+*.zip
+*.osu
+bundled_models/

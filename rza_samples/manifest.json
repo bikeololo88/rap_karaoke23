@@ -1,0 +1,209 @@
+[
+  {
+    "file": "synth_220_01_bwaap.wav",
+    "role": "synth",
+    "label": "Булькающий бас-синт [2:20.0]",
+    "dur": 0.29,
+    "group": "2:20",
+    "enabled": true,
+    "heavy": false
+  },
+  {
+    "file": "kick_220_02_stomp.wav",
+    "role": "kick",
+    "label": "Глухой пинок [2:20.3]",
+    "dur": 0.39,
+    "group": "2:20",
+    "enabled": true,
+    "heavy": false
+  },
+  {
+    "file": "hat_220_03_hihat.wav",
+    "role": "hat",
+    "label": "Шершавый хэт [2:20.7]",
+    "dur": 0.28,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "synth_220_04_choke.wav",
+    "role": "synth",
+    "label": "Кряхтящий синт [2:21.2]",
+    "dur": 0.39,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": true
+  },
+  {
+    "file": "cowbell_220_05_perc.wav",
+    "role": "cowbell",
+    "label": "Перк-коубелл тик [2:21.8]",
+    "dur": 0.24,
+    "group": "2:20",
+    "enabled": true,
+    "heavy": false
+  },
+  {
+    "file": "hat_220_06_crash.wav",
+    "role": "hat",
+    "label": "Трэш-крэш железка [2:22.2]",
+    "dur": 0.24,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "kick_220_07_low_thud.wav",
+    "role": "kick",
+    "label": "Вязкий саб-удар [2:22.5]",
+    "dur": 0.35,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "snare_220_08_dry.wav",
+    "role": "snare",
+    "label": "Кривой сухой снейр [2:23.0]",
+    "dur": 0.26,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "synth_220_09_blip.wav",
+    "role": "cowbell",
+    "label": "Кривой блип-щелчок [2:23.3]",
+    "dur": 0.29,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "kick_220_10_sub_fart.wav",
+    "role": "kick",
+    "label": "Пердящий саб 808 [2:24.0]",
+    "dur": 0.33,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "synth_220_11_chord.wav",
+    "role": "synth",
+    "label": "Кривой аккорд-сбой [2:24.9]",
+    "dur": 0.47,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": true
+  },
+  {
+    "file": "synth_220_12_mess.wav",
+    "role": "synth",
+    "label": "Хаос-связка [2:25.6]",
+    "dur": 0.72,
+    "group": "2:20",
+    "enabled": true,
+    "heavy": true
+  },
+  {
+    "file": "cowbell_220_13_bounce.wav",
+    "role": "cowbell",
+    "label": "Прыгающий бонк [2:26.1]",
+    "dur": 0.26,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "snare_220_14_slap.wav",
+    "role": "snare",
+    "label": "Резкий снейр-шлепок [2:26.8]",
+    "dur": 0.25,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "kick_220_15_buzz.wav",
+    "role": "kick",
+    "label": "Жужжащий низкий кик [2:27.4]",
+    "dur": 0.32,
+    "group": "2:20",
+    "enabled": true,
+    "heavy": false
+  },
+  {
+    "file": "cowbell_220_16_knocker.wav",
+    "role": "cowbell",
+    "label": "Грязный тук-каубелл [2:29.5]",
+    "dur": 0.32,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "synth_220_17_squawk.wav",
+    "role": "synth",
+    "label": "Визгливый синт-пик [2:29.8]",
+    "dur": 0.34,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "hat_220_18_splash.wav",
+    "role": "hat",
+    "label": "Хэт-сплэш перед концом [2:30.5]",
+    "dur": 0.25,
+    "group": "2:20",
+    "enabled": true,
+    "heavy": false
+  },
+  {
+    "file": "synth_220_19_finale_fart.wav",
+    "role": "synth",
+    "label": "ФИНАЛЬНЫЙ ПЕРДЁЖ RZA [2:31.5]",
+    "dur": 0.92,
+    "group": "2:20",
+    "enabled": false,
+    "heavy": true
+  },
+  {
+    "file": "cowbell_early_01_bong.wav",
+    "role": "cowbell",
+    "label": "Соло «BONG!» метроном [0:19.9]",
+    "dur": 0.3,
+    "group": "early",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "cowbell_early_02_wood.wav",
+    "role": "cowbell",
+    "label": "Соло вудблок-коубелл [1:04.6]",
+    "dur": 0.3,
+    "group": "early",
+    "enabled": false,
+    "heavy": false
+  },
+  {
+    "file": "synth_early_03_brass.wav",
+    "role": "synth",
+    "label": "Всратый брасс GuitarCtr [1:13.5]",
+    "dur": 0.62,
+    "group": "early",
+    "enabled": true,
+    "heavy": true
+  },
+  {
+    "file": "synth_early_04_horn.wav",
+    "role": "synth",
+    "label": "Фальшивый горн [1:19.0]",
+    "dur": 0.63,
+    "group": "early",
+    "enabled": false,
+    "heavy": true
+  }
+]
