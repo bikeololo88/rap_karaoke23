@@ -322,18 +322,20 @@ def main() -> None:
         print("\n[*] Создаём виртуальное окружение .venv...")
         run_cmd([sys.executable, "-m", "venv", str(VENV_DIR)], dry_run=dry_run)
 
-    run_cmd([str(vpy), "-m", "pip", "install", "--upgrade", "pip", "setuptools", "wheel"], dry_run=dry_run)
+    run_cmd([str(vpy), "-m", "pip", "install", "--timeout", "90", "--upgrade", "pip", "setuptools<81", "wheel"], dry_run=dry_run)
 
-    # 2. Torch под выбранную видеокарту
+    # 2. Torch под выбранную видеокарту (с увеличенным таймаутом и фолбэком на PyPI)
     print(f"\n[*] Ставим PyTorch ({flavor})...")
     if backend == "nvidia":
-        run_cmd([str(vpy), "-m", "pip", "install", "--index-url", f"https://download.pytorch.org/whl/{flavor}", "torch", "torchaudio"], dry_run=dry_run)
+        rc = run_cmd([str(vpy), "-m", "pip", "install", "--timeout", "90", "--retries", "3", "--index-url", f"https://download.pytorch.org/whl/{flavor}", "torch", "torchaudio"], dry_run=dry_run, check=False)
+        if rc != 0:
+            run_cmd([str(vpy), "-m", "pip", "install", "--timeout", "120", "torch", "torchaudio"], dry_run=dry_run)
     elif backend == "amd" and not IS_WIN:
-        run_cmd([str(vpy), "-m", "pip", "install", "--index-url", "https://download.pytorch.org/whl/rocm6.2", "torch", "torchaudio"], dry_run=dry_run)
-    elif backend == "mps":
-        run_cmd([str(vpy), "-m", "pip", "install", "torch", "torchaudio"], dry_run=dry_run)
+        rc = run_cmd([str(vpy), "-m", "pip", "install", "--timeout", "90", "--retries", "3", "--index-url", "https://download.pytorch.org/whl/rocm6.2", "torch", "torchaudio"], dry_run=dry_run, check=False)
+        if rc != 0:
+            run_cmd([str(vpy), "-m", "pip", "install", "--timeout", "120", "torch", "torchaudio"], dry_run=dry_run)
     else:
-        run_cmd([str(vpy), "-m", "pip", "install", "--index-url", "https://download.pytorch.org/whl/cpu", "torch", "torchaudio"], dry_run=dry_run)
+        run_cmd([str(vpy), "-m", "pip", "install", "--timeout", "120", "--retries", "3", "torch", "torchaudio"], dry_run=dry_run)
 
     # 3. Основные зависимости
     print("\n[*] Ставим зависимости проекта...")

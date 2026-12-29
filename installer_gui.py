@@ -360,7 +360,7 @@ class InstallerApp:
                 if IS_WIN and shutil.which("winget"):
                     self._status(14, "Устанавливаем Python 3.11…")
                     self._run_step(
-                        ["winget", "install", "-e", "--id", "Python.Python.3.11", "--accept-source-agreements", "--accept-package-agreements", "--silent"],
+                        ["winget", "install", "-e", "--id", "Python.Python.3.11", "--source", "winget", "--accept-source-agreements", "--accept-package-agreements", "--silent"],
                         check=False,
                     )
                     # Проверяем типичный путь установки Python 3.11
@@ -376,7 +376,7 @@ class InstallerApp:
             if IS_WIN and not shutil.which("ffmpeg") and shutil.which("winget"):
                 self._status(18, "Устанавливаем ffmpeg…")
                 self._run_step(
-                    ["winget", "install", "-e", "--id", "Gyan.FFmpeg", "--accept-source-agreements", "--accept-package-agreements", "--silent"],
+                    ["winget", "install", "-e", "--id", "Gyan.FFmpeg", "--source", "winget", "--accept-source-agreements", "--accept-package-agreements", "--silent"],
                     check=False,
                 )
 
@@ -386,27 +386,44 @@ class InstallerApp:
             if not vpy.exists():
                 self._status(24, "Создаём окружение .venv…")
                 self._run_step(sys_py + ["-m", "venv", str(venv_dir)], cwd=install_dir)
-            self._run_step([str(vpy), "-m", "pip", "install", "--upgrade", "pip", "setuptools", "wheel"], cwd=install_dir)
+            self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "--upgrade", "pip", "setuptools<81", "wheel"], cwd=install_dir)
 
-            # 4. PyTorch под выбранную видеокарту
+            # 4. PyTorch под выбранную видеокарту (с увеличенным таймаутом и фолбэком на PyPI при блокировке/таймауте CDN)
             self._status(36, f"Ставим PyTorch ({prof.upper()})…")
             if prof == "nvidia":
-                self._run_step([str(vpy), "-m", "pip", "install", "--index-url", "https://download.pytorch.org/whl/cu124", "torch", "torchaudio"])
+                rc = self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "--retries", "3", "--index-url", "https://download.pytorch.org/whl/cu124", "torch", "torchaudio"], check=False)
+                if rc != 0:
+                    self._log("[WARN] cu124 недоступен — пробуем cu121…")
+                    rc = self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "--retries", "2", "--index-url", "https://download.pytorch.org/whl/cu121", "torch", "torchaudio"], check=False)
+                if rc != 0:
+                    self._log("[WARN] download.pytorch.org недоступен — ставим torch с PyPI (CPU fallback).")
+                    self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "120", "--retries", "3", "torch", "torchaudio"])
             elif prof == "amd" and not IS_WIN:
-                self._run_step([str(vpy), "-m", "pip", "install", "--index-url", "https://download.pytorch.org/whl/rocm6.2", "torch", "torchaudio"])
+                rc = self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "--retries", "3", "--index-url", "https://download.pytorch.org/whl/rocm6.2", "torch", "torchaudio"], check=False)
+                if rc != 0:
+                    self._log("[WARN] ROCm CDN недоступен — ставим torch с PyPI.")
+                    self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "120", "--retries", "3", "torch", "torchaudio"])
             else:
-                self._run_step([str(vpy), "-m", "pip", "install", "--index-url", "https://download.pytorch.org/whl/cpu", "torch", "torchaudio"])
+                # На Windows/CPU PyPI даёт официальные колёса torch и работает значительно стабильнее CDN PyTorch
+                rc = self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "120", "--retries", "3", "torch", "torchaudio"], check=False)
+                if rc != 0:
+                    self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "120", "--retries", "3", "--index-url", "https://download.pytorch.org/whl/cpu", "torch", "torchaudio"])
 
             # 5. Зависимости + ONNX/UVR + Silero
             self._status(56, "Ставим зависимости и звуковой движок…")
-            self._run_step([str(vpy), "-m", "pip", "install", "-r", str(install_dir / "requirements.txt")])
+            self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "-r", str(install_dir / "requirements.txt")])
             if prof == "nvidia":
-                self._run_step([str(vpy), "-m", "pip", "install", "onnxruntime-gpu", "audio-separator[gpu]"])
+                rc = self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "onnxruntime-gpu", "audio-separator[gpu]"], check=False)
+                if rc != 0:
+                    self._log("[WARN] onnxruntime-gpu не встал — ставим CPU onnxruntime + audio-separator.")
+                    self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "onnxruntime", "audio-separator"])
             elif prof == "amd" and IS_WIN:
-                self._run_step([str(vpy), "-m", "pip", "install", "onnxruntime-directml", "audio-separator"])
+                rc = self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "onnxruntime-directml", "audio-separator"], check=False)
+                if rc != 0:
+                    self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "onnxruntime", "audio-separator"])
             else:
-                self._run_step([str(vpy), "-m", "pip", "install", "onnxruntime", "audio-separator"])
-            self._run_step([str(vpy), "-m", "pip", "install", "silero-vad"], check=False)
+                self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "onnxruntime", "audio-separator"])
+            self._run_step([str(vpy), "-m", "pip", "install", "--timeout", "90", "silero-vad"], check=False)
 
             # 6. Копируем 9 .osu и UVR-модель
             self._status(68, "Подключаем 9 .osu карт и UVR-модель…")
@@ -461,9 +478,14 @@ class InstallerApp:
                 if (m_dir / "inference.py").exists():
                     if not mpy.exists():
                         self._run_step(sys_py + ["-m", "venv", str(m_venv)], check=False)
-                    idx = "https://download.pytorch.org/whl/cu124" if prof == "nvidia" else ("https://download.pytorch.org/whl/rocm6.2" if (prof == "amd" and not IS_WIN) else "https://download.pytorch.org/whl/cpu")
-                    self._run_step([str(mpy), "-m", "pip", "install", "--index-url", idx, "torch", "torchaudio"], check=False)
-                    self._run_step([str(mpy), "-m", "pip", "install", "-r", str(m_dir / "requirements.txt"), "wandb"], check=False)
+                    idx = "https://download.pytorch.org/whl/cu124" if prof == "nvidia" else ("https://download.pytorch.org/whl/rocm6.2" if (prof == "amd" and not IS_WIN) else "")
+                    if idx:
+                        rc = self._run_step([str(mpy), "-m", "pip", "install", "--timeout", "90", "--retries", "3", "--index-url", idx, "torch", "torchaudio"], check=False)
+                        if rc != 0:
+                            self._run_step([str(mpy), "-m", "pip", "install", "--timeout", "120", "torch", "torchaudio"], check=False)
+                    else:
+                        self._run_step([str(mpy), "-m", "pip", "install", "--timeout", "120", "torch", "torchaudio"], check=False)
+                    self._run_step([str(mpy), "-m", "pip", "install", "--timeout", "90", "-r", str(m_dir / "requirements.txt"), "wandb"], check=False)
                     self._run_step([str(mpy), "-c", "from huggingface_hub import snapshot_download; snapshot_download('OliBomby/Mapperatorinator-v32-mini')"], check=False)
 
             # 10. Ярлыки на рабочем столе
